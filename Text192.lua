@@ -1,5 +1,5 @@
 -- ===============================
--- FOLLOW DETRÁS + CAMARA LOCK SOLO CON TOOL "Knife"
+-- FOLLOW DETRÁS + CAMARA LOCK SOLO CON TOOL "Knife" + SOLO EQUIPOS DISTINTOS DE LOBBY
 -- ===============================
 
 if not game:IsLoaded() then game.Loaded:Wait() end
@@ -26,15 +26,24 @@ local function hasKnife()
     return char:FindFirstChildOfClass("Tool") and char:FindFirstChildOfClass("Tool").Name == "Knife"
 end
 
+-- FUNCION MODIFICADA: Solo jugadores con Team distinto de "Lobby" + todos los NPCs
 local function findNextTarget()
+    -- Jugadores en equipo distinto de Lobby
     for _, plr in pairs(Players:GetPlayers()) do
-        if plr ~= LocalPlayer and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+        if plr ~= LocalPlayer 
+           and plr.Team 
+           and plr.Team.Name ~= "Lobby" 
+           and plr.Character 
+           and plr.Character:FindFirstChild("HumanoidRootPart") then
+           
             local hum = plr.Character:FindFirstChild("Humanoid")
             if hum and hum.Health > 0 then
                 return plr.Character
             end
         end
     end
+
+    -- NPCs (todos)
     for _, npc in pairs(botsFolder:GetChildren()) do
         if npc:IsA("Model") and npc:FindFirstChild("HumanoidRootPart") then
             local hum = npc:FindFirstChild("Humanoid")
@@ -43,6 +52,7 @@ local function findNextTarget()
             end
         end
     end
+
     return nil
 end
 
